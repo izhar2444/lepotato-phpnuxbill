@@ -273,7 +273,7 @@ CREATE TABLE `tbl_logs` (
   `userid` int(11) NOT NULL,
   `ip` mediumtext NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -282,6 +282,9 @@ CREATE TABLE `tbl_logs` (
 
 LOCK TABLES `tbl_logs` WRITE;
 /*!40000 ALTER TABLE `tbl_logs` DISABLE KEYS */;
+INSERT INTO `tbl_logs` VALUES
+(1,'2025-10-06 16:47:03','SuperAdmin','admin Login Successful',1,'192.168.18.26'),
+(2,'2025-10-06 17:20:09','SuperAdmin','admin Login Successful',1,'192.168.18.26');
 /*!40000 ALTER TABLE `tbl_logs` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -499,7 +502,7 @@ CREATE TABLE `tbl_routers` (
   `coverage` varchar(8) NOT NULL DEFAULT '0',
   `enabled` tinyint(1) NOT NULL DEFAULT 1 COMMENT '0 disabled',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -508,6 +511,8 @@ CREATE TABLE `tbl_routers` (
 
 LOCK TABLES `tbl_routers` WRITE;
 /*!40000 ALTER TABLE `tbl_routers` DISABLE KEYS */;
+INSERT INTO `tbl_routers` VALUES
+(1,'Cibanteng','192.168.18.13:8728','admin','Izhar0909','Wilayah Cibanteng','','Online',NULL,'0',1);
 /*!40000 ALTER TABLE `tbl_routers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -618,7 +623,7 @@ CREATE TABLE `tbl_users` (
 LOCK TABLES `tbl_users` WRITE;
 /*!40000 ALTER TABLE `tbl_users` DISABLE KEYS */;
 INSERT INTO `tbl_users` VALUES
-(1,0,'/admin.default.png','admin','Administrator','d033e22ae348aeb5660fc2140aec35850c4da997','','','','','','SuperAdmin','Active',NULL,'2022-09-06 16:09:50',NULL,'2014-06-23 01:43:07');
+(1,0,'/admin.default.png','admin','Administrator','d033e22ae348aeb5660fc2140aec35850c4da997','','','','','','SuperAdmin','Active',NULL,'2025-10-06 17:20:09','83c58165722c70636e3c304f4a8e28b387b2e2c8','2014-06-23 01:43:07');
 /*!40000 ALTER TABLE `tbl_users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -732,4 +737,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-10-06  9:22:58
+-- Dump completed on 2025-10-06 10:27:21

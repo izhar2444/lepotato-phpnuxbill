@@ -22,3 +22,8 @@ if($_app_stage!="Live"){
     ini_set("display_errors", 0);
     ini_set("display_startup_errors", 0);
 }
+// MikroTik API
+$router_ip   = '192.168.18.13';
+$router_user = 'api';
+$router_pass = 'api123';
+$router_port = 8728;
