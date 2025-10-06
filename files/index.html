@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>web home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            position: relative;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            z-index: 2;
+            position: relative;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px; /* Diperbesar dari 15px menjadi 30px */
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 30px; /* Diperbesar sedikit */
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+            border: none;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: #6e8efb;
+            color: white;
+            box-shadow: 0 4px 15px rgba(110, 142, 251, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: #5a7df9;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(110, 142, 251, 0.6);
+        }
+
+        .btn-secondary {
+            background-color: #a777e3;
+            color: white;
+            box-shadow: 0 4px 15px rgba(167, 119, 227, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background-color: #9663d9;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(167, 119, 227, 0.6);
+        }
+
+        .icon {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .powered-by {
+            margin-top: 40px; /* Ditambah untuk memberikan lebih banyak ruang */
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #888;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .powered-by a {
+            color: #6e8efb;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .powered-by a:hover {
+            color: #5a7df9;
+            text-decoration: underline;
+        }
+
+        /* Efek gelembung latar belakang */
+        .bubbles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: rise 15s infinite ease-in;
+        }
+
+        .bubble:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            left: 10%;
+            animation-duration: 10s;
+        }
+
+        .bubble:nth-child(2) {
+            width: 20px;
+            height: 20px;
+            left: 20%;
+            animation-duration: 12s;
+            animation-delay: 1s;
+        }
+
+        .bubble:nth-child(3) {
+            width: 50px;
+            height: 50px;
+            left: 35%;
+            animation-duration: 15s;
+            animation-delay: 2s;
+        }
+
+        .bubble:nth-child(4) {
+            width: 30px;
+            height: 30px;
+            left: 50%;
+            animation-duration: 11s;
+            animation-delay: 0.5s;
+        }
+
+        .bubble:nth-child(5) {
+            width: 25px;
+            height: 25px;
+            left: 70%;
+            animation-duration: 13s;
+            animation-delay: 3s;
+        }
+
+        .bubble:nth-child(6) {
+            width: 45px;
+            height: 45px;
+            left: 85%;
+            animation-duration: 14s;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes rise {
+            0% {
+                bottom: -100px;
+                transform: translateX(0) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateX(50px) scale(1.2);
+                opacity: 0.5;
+            }
+            100% {
+                bottom: 1080px;
+                transform: translateX(0) scale(1);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .btn {
+                padding: 16px 25px;
+                font-size: 14px;
+            }
+
+            .button-container {
+                gap: 25px; /* Tetap cukup longgar di mobile */
+            }
+
+            .powered-by {
+                font-size: 12px;
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Efek gelembung -->
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="container">
+        <h1>SIMPLE ISP FEATURES</h1>
+        <p>Silakan pilih salah satu tombol di bawah ini untuk menuju ke halaman yang diinginkan:</p>
+
+        <div class="button-container">
+            <a href="http://192.168.18.8/phpnuxbill/?_route=admin/" target="_blank" class="btn btn-primary">
+                <span class="icon">🐱</span> Admin  phpnuxbill
+            </a>
+            <a href="http://192.168.18.8/mikhmon" target="_blank" class="btn btn-primary">
+            <span class="icon">🐱</span> mikhmon
+            </a>
+            <a href="https://www.github.com" target="_blank" class="btn btn-secondary">
+                <span class="icon">🐱</span> management
+            </a>
+            <a href="http://192.168.18.13" target="_blank" class="btn btn-secondary">
+                <span class="icon">🐱</span> mikrotik
+            </a>
+        </div>
+
+        <div class="powered-by">
+            <span>Powered by</span>
+            <a href="https://syihabteknik.github.io" target="_blank" style="text-decoration: none;"><b>SYIHAB TEKNIK❤️️</b></a>
+    </div>
+
+    <script>
+        // Menambahkan efek ketika tombol ditekan
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'translateY(1px)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'translateY(-3px)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
+
